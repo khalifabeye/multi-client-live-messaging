@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Messaging</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<main class="app" aria-label="Live messaging application">
+    <aside class="sidebar">
+        <section class="brand" aria-label="Application identity">
+            <div class="brand-icon" aria-hidden="true">M</div>
+            <div>
+                <h1>Messaging</h1>
+                <p>Live multi-client chat</p>
+            </div>
+        </section>
+
+        <section class="profile-card">
+            <label for="sender">Your display name</label>
+            <input
+                    class="input"
+                    id="sender"
+                    name="sender"
+                    type="text"
+                    placeholder="e.g. Khalifa"
+                    autocomplete="name"
+                    form="message-form"
+                    required
+            />
+        </section>
+
+        <section class="status-card" aria-live="polite">
+            <div class="status">
+                <span id="status-dot" class="status-dot"></span>
+                <span id="connection-status">Connecting</span>
+            </div>
+            <div>Messages appear instantly when clients are connected.</div>
+        </section>
+    </aside>
+
+    <section class="chat">
+        <header class="chat-header">
+            <div>
+                <h2>Room</h2>
+                <p>Share short updates in real time.</p>
+            </div>
+            <div class="pill">Live</div>
+        </header>
+
+        <section id="messages" class="messages" aria-live="polite" aria-label="Messages">
+            <div class="empty-state" id="empty-state">
+                <div class="empty-state-icon" aria-hidden="true">💬</div>
+                <h3>No messages yet</h3>
+                <p>Start the conversation by typing a message below.</p>
+            </div>
+        </section>
+
+        <footer class="composer">
+            <form id="message-form" autocomplete="off">
+                <input id="time" name="time" type="hidden" />
+
+                <div class="message-input-wrap">
+                    <label class="sr-only" for="message">Message</label>
+                    <input
+                            class="input message-input"
+                            id="message"
+                            name="message"
+                            type="text"
+                            placeholder="Write a message..."
+                            maxlength="500"
+                            required
+                    />
+                </div>
+
+                <button class="send-button" type="submit">
+                    Send
+                </button>
+            </form>
+        </footer>
+    </section>
+</main>
+
+<script src="client.js"></script>
+</body>
+</html>
